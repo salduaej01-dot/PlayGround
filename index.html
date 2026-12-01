@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101112'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='48' fill='%23c7a673'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+  <title>Ashenwake — The Last Bell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Ashenwake home"><span class="brand-mark">✳</span><span>ASHENWAKE</span></a>
+      <div class="chapter-label"><span class="chapter-dot"></span> CHAPTER I <i>/</i> THE HOLLOW MILE</div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle ambient sound" title="Toggle sound">♫ <span id="soundLabel">SOUND OFF</span></button>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow">A TURN-BASED DARK FANTASY RPG</p><h1>The Last <em>Bell</em></h1></div>
+      <div class="intro-copy">The sun has been gone for eleven days.<br>Something still answers when the bells ring.</div>
+    </section>
+
+    <section class="game-layout" aria-label="Game">
+      <aside class="side-panel left-panel">
+        <div class="panel-heading"><span>THE COMPANY</span><span class="tiny-mono">3 SOULS</span></div>
+        <div class="party-list" id="partyList"></div>
+        <div class="objective-card">
+          <div class="objective-icon">⌖</div><div><span class="eyebrow">CURRENT OBJECTIVE</span><strong id="objectiveTitle">Silence the hollow</strong><p id="objectiveText">Defeat everything that crawls from the chapel.</p></div>
+        </div>
+        <div class="omen-card"><span class="eyebrow">THE LONG NIGHT</span><div class="omen-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>Day <b>11</b> <i>·</i> The dark is listening</p></div>
+      </aside>
+
+      <section class="battle-column">
+        <div class="battle-heading"><div><span class="eyebrow">LOCATION</span><h2 id="locationName">Cinder Chapel</h2></div><div class="weather"><span class="weather-icon">☂</span><span>BLACK RAIN<br><small>NO VISIBILITY</small></span></div></div>
+        <div class="canvas-wrap">
+          <canvas id="battlefield" width="960" height="600" aria-label="Tactical battlefield. Select an ally, then move or use an action."></canvas>
+          <div class="map-coords">ASHEN FEN <span>·</span> 04 KM WEST</div>
+          <div class="round-pill"><span class="round-icon">◷</span> ROUND <b id="roundNumber">1</b></div>
+          <div class="battle-banner hidden" id="battleBanner"><span id="bannerIcon">✦</span><b id="bannerTitle">VICTORY</b><small id="bannerText"></small><button id="bannerButton">CONTINUE <span>→</span></button></div>
+        </div>
+        <div class="battle-controls">
+          <div class="turn-info"><span class="turn-indicator"></span><span id="turnLabel">YOUR TURN</span><small id="turnSub">Choose a soul to command</small></div>
+          <div class="action-buttons">
+            <button class="action-button" id="moveButton"><span class="action-icon">↗</span><span><b>MOVE</b><small>Step across the field</small></span><kbd>M</kbd></button>
+            <button class="action-button primary" id="attackButton"><span class="action-icon">⚔</span><span><b>ATTACK</b><small>Strike a nearby foe</small></span><kbd>A</kbd></button>
+            <button class="action-button" id="skillButton"><span class="action-icon">✧</span><span><b>SKILL</b><small id="skillName">Choose a soul</small></span><kbd>Q</kbd></button>
+            <button class="end-turn-button" id="endTurnButton"><span>END TURN</span><b>↗</b></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-heading"><span>FIELD NOTES</span><span class="live-tag"><span></span> LIVE</span></div>
+        <div class="field-note"><div class="note-mark">“</div><p>They say the chapel bell rings at dusk. There has been no dusk in eleven days.</p><span>— FROM THE WARDEN'S JOURNAL</span></div>
+        <div class="enemy-heading"><span class="eyebrow">HOSTILES</span><span class="tiny-mono" id="enemyCount">03 REMAINING</span></div>
+        <div class="enemy-list" id="enemyList"></div>
+        <div class="combat-log-wrap"><div class="panel-heading log-heading"><span>RECENTLY</span><span class="tiny-mono">LOG</span></div><div class="combat-log" id="combatLog" aria-live="polite"></div></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>ASHENWAKE <i>·</i> A STORY OF WHAT THE DARK LEAVES BEHIND</span><span>CLICK A SOUL TO COMMAND <i>·</i> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> TO SELECT</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
